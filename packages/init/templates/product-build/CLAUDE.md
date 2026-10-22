@@ -10,6 +10,18 @@ Your job: make the smallest correct change that fits the existing architecture, 
 
 ---
 
+## Project lifecycle: kickoff, pre-launch, launch
+
+Every project made from this starter goes through the same three gates. They are not optional.
+
+1. **Kickoff.** If `PROJECT.md` doesn't exist at the repo root, run the `project-kickoff` skill (`/project-kickoff`) before any other work, including `/product-frame`. It asks the setup questions (type, data, login, CMS, payments, design source, email, uploads, jobs, domains, accounts), writes `PROJECT.md` and `docs/LAUNCH-PLAN.md` from `docs/templates/`, runs `init`, and removes what the project doesn't need. Once `PROJECT.md` exists, read it before starting work and keep it current when a decision changes.
+2. **Pre-launch.** Before staging is signed off, run the `pre-launch-check` skill against staging.
+3. **Launch.** Follow `docs/LAUNCH-PLAN.md`, then run the `launch-check` skill on the live domain.
+
+Always on, whatever the project type: Doppler for secrets (`dev`, `stg`, `prd`; never set variables straight in Railway), PostHog for analytics and error tracking, Resend + React Email, Railway hosting, shadcn/ui, Cloudflare Turnstile on every public form, and the cookie consent banner. Use the `use-railway` skill for Railway work.
+
+---
+
 ## Working Principles
 
 - Prefer small, correct, composable changes over broad rewrites.
@@ -185,7 +197,7 @@ You *may* consciously promote a provider from optional-with-fallback to a hard d
 
 - Do not read `.env`, `.env.*`, or secret files unless explicitly instructed.
 - Prefer `.env.example`, typed env modules, and documented config shape. Never paste secret values into code, docs, tests, or summaries.
-- By default this runs `.env`-first (no secret manager): values live in `.env`/`.env.local` and your host's dashboard (e.g. Railway). Upgrade to Doppler any time with `bun run secrets:switch doppler` — then it's the source of truth.
+- Secrets live in Doppler (configs `dev`, `stg`, `prd`), synced to Railway by Doppler's integration. Doppler is the source of truth: never set a variable straight in Railway or commit one to `.env`.
 - If configuration is missing, preserve fallback behavior.
 
 ### Adding new env vars — use `secrets:declare`

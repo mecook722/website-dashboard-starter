@@ -116,7 +116,7 @@ Options:
   --name <name>        Project name (lowercase, hyphens)
   --scope <@name>      Package scope replacing @repo (default: @<name>)
   --systems <a,b,c>    Optional systems to record: ${VALID_SYSTEMS.join(", ")}
-  --secrets <p>        Secret manager: ${VALID_SECRETS.join(" | ")} (default: none)
+  --secrets <p>        Secret manager: ${VALID_SECRETS.join(" | ")} (default: doppler)
   --yes, -y            Skip the confirmation prompt
   --dry-run            Print what would change, write nothing
   --verify             Scan for rename residuals and exit
@@ -183,7 +183,7 @@ if (nonInteractive) {
 	name = flags.name as string;
 	scope = flags.scope ?? `@${name}`;
 	systems = flags.systems ?? [];
-	secretManager = flags.secrets ?? "none";
+	secretManager = flags.secrets ?? "doppler";
 
 	if (!NAME_RE.test(name) || name === "starter" || name === "starter-repo") {
 		fail(`invalid --name "${name}" (lowercase letters, numbers, hyphens; not "starter")`);
@@ -253,8 +253,8 @@ if (nonInteractive) {
 	const secret = await select({
 		message: "Secret manager",
 		options: [
-			{ value: "none", label: "Env", hint: ".env file — no secret manager (default)" },
-			{ value: "doppler", label: "Doppler", hint: "doppler CLI" },
+			{ value: "doppler", label: "Doppler", hint: "doppler CLI (default)" },
+			{ value: "none", label: "Env", hint: ".env file — no secret manager" },
 		],
 	});
 	if (isCancel(secret)) {

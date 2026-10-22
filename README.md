@@ -1,3 +1,13 @@
+# Website & Dashboard Starter
+
+Our starting point for every website, dashboard or app. It's built on [dpcleitao/ai_starter_repo](https://github.com/dpcleitao/ai_starter_repo) (MIT), with our own kickoff, pre-launch and launch process added.
+
+**Starting a project:** click **Use this template** on GitHub, clone the new repo, open Claude Code in it and run `/project-kickoff`. It asks the setup questions (website or app, login, CMS, payments, design source and so on), writes `PROJECT.md`, and sets up only what the project needs. Before launch, run `/pre-launch-check` on staging; after go-live, follow `docs/LAUNCH-PLAN.md` and run `/launch-check` on the live domain. The rules are in [`CLAUDE.md`](CLAUDE.md#project-lifecycle-kickoff-pre-launch-launch).
+
+The rest of this README is the original starter's documentation.
+
+---
+
 # Starter Repo
 
 A production Next.js monorepo that **runs on just Postgres** and grows into a real multi-vendor app. Clone it, point your AI at it, start shipping.

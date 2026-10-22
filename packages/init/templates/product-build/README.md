@@ -4,6 +4,12 @@
 
 Runs locally on just PostgreSQL + Better Auth. Every other integration is optional and degrades to a safe local fallback until you wire it up.
 
+## Project lifecycle
+
+1. **Kickoff:** `/project-kickoff` in Claude Code. Records every setup decision in [`PROJECT.md`](PROJECT.md).
+2. **Pre-launch:** `/pre-launch-check` against staging.
+3. **Launch:** follow [`docs/LAUNCH-PLAN.md`](docs/LAUNCH-PLAN.md), then `/launch-check` on the live domain.
+
 ## Quick start
 
 Prerequisites: [Bun](https://bun.sh) and Docker (for local Postgres).

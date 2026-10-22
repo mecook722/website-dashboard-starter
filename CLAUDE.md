@@ -10,6 +10,18 @@ Read this file as the default operating agreement for work in this repo.
 
 ---
 
+## Project lifecycle: kickoff, pre-launch, launch
+
+Every project made from this starter goes through the same three gates. They are not optional.
+
+1. **Kickoff.** If `PROJECT.md` doesn't exist at the repo root, run the `project-kickoff` skill (`/project-kickoff`) before any other work, including `/product-frame`. It asks the setup questions (type, data, login, CMS, payments, design source, email, uploads, jobs, domains, accounts), writes `PROJECT.md` and `docs/LAUNCH-PLAN.md` from `docs/templates/`, runs `init`, and removes what the project doesn't need. Once `PROJECT.md` exists, read it before starting work and keep it current when a decision changes.
+2. **Pre-launch.** Before staging is signed off, run the `pre-launch-check` skill against staging.
+3. **Launch.** Follow `docs/LAUNCH-PLAN.md`, then run the `launch-check` skill on the live domain.
+
+Always on, whatever the project type: Doppler for secrets (`dev`, `stg`, `prd`; never set variables straight in Railway), PostHog for analytics and error tracking, Resend + React Email, Railway hosting, shadcn/ui, Cloudflare Turnstile on every public form, and the cookie consent banner. Use the `use-railway` skill for Railway work.
+
+---
+
 ## Working Principles
 
 - Prefer small, correct, composable changes over broad rewrites.
@@ -214,7 +226,7 @@ Do not make optional providers a hard requirement for local development.
 - Do not read `.env`, `.env.*`, secret files, or credential dumps unless explicitly instructed.
 - Do not ask for real secrets when placeholders or typed env modules are sufficient.
 - Prefer `.env.example`, typed env modules, and documented config shape.
-- By default this runs `.env`-first (no secret manager). When a manager is selected, Doppler is the source of truth.
+- Projects made from this starter use Doppler (`init --secrets doppler`, the default here). Doppler is the source of truth; `.env`-only mode remains for CI and one-click deploys.
 - Never paste secret values into code, docs, tests, or summaries.
 - If configuration is missing, preserve fallback behavior.
 
