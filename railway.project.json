@@ -1,0 +1,12 @@
+{
+	"$schema": "https://raw.githubusercontent.com/anthropics/not-a-real-schema/main/starter-repo/railway.project.schema.json",
+	"_comment": "Top-level Railway project config. projectId: fill in after you create the project on Railway. serviceMap: Railway service name → app folder under apps/. Change if your Railway services are named differently. sharedPrefix: prefix applied to project-level shared-bucket keys (container env names stay unprefixed). Useful when multiple repos share one Railway project. Delete the field to opt out.",
+	"projectId": "REPLACE_WITH_RAILWAY_PROJECT_ID",
+	"sharedPrefix": "<APP>_",
+	"serviceMap": {
+		"web": "web",
+		"admin": "admin",
+		"cms": "cms",
+		"worker": "worker"
+	}
+}

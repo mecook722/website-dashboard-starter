@@ -1,0 +1,24 @@
+# Local Cloudflare bindings for emulation only — NOT a deployed Worker.
+#
+# This repo accesses Cloudflare as external services, not via Worker bindings:
+# storage uses the S3 SDK (R2_* / S3_ENDPOINT, so local R2 is MinIO via `--minio`)
+# and the jobs producer POSTs to an HTTP endpoint (CLOUDFLARE_QUEUE_URL). These
+# bindings exist as a starting point for `wrangler dev` / `bun run kickoff
+# --cloudflare` if you build a Worker that uses them.
+#
+# The queue *consumer* is a SEPARATE Cloudflare Worker you deploy yourself — it
+# carries its own `[[queues.consumers]]` config. See docs/recipes/cloudflare-queues.md.
+# Docs: https://developers.cloudflare.com/workers/wrangler/configuration/
+
+name = "starter-worker"
+compatibility_date = "2024-12-01"
+
+# R2 bucket binding — emulated locally by Miniflare
+[[r2_buckets]]
+binding = "STORAGE"
+bucket_name = "starter-bucket"
+
+# Queue producer binding — emulated locally by Miniflare
+[[queues.producers]]
+binding = "JOBS_QUEUE"
+queue = "starter-jobs"

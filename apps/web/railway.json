@@ -1,0 +1,24 @@
+{
+	"$schema": "https://railway.com/railway.schema.json",
+	"build": {
+		"builder": "RAILPACK",
+		"buildCommand": "bun install --frozen-lockfile && bun run --filter @repo/web build",
+		"watchPatterns": [
+			"apps/web/**",
+			"packages/**",
+			"bun.lock",
+			"package.json",
+			".nvmrc",
+			"tsconfig.json",
+			"turbo.json",
+			"biome.json",
+			"bunfig.toml"
+		]
+	},
+	"deploy": {
+		"preDeployCommand": "bun run db:migrate:deploy",
+		"startCommand": "bun run --filter @repo/web start",
+		"healthcheckPath": "/api/health",
+		"restartPolicyType": "ON_FAILURE"
+	}
+}

@@ -1,0 +1,19 @@
+{
+	"name": "@repo/railway",
+	"version": "0.0.0",
+	"private": true,
+	"type": "module",
+	"bin": {
+		"railway-sync": "./src/bin/railway-sync.ts"
+	},
+	"scripts": {
+		"test": "vitest run",
+		"type-check": "tsc --noEmit",
+		"sync": "bun run src/bin/railway-sync.ts sync",
+		"drift": "bun run src/bin/railway-sync.ts drift"
+	},
+	"dependencies": {
+		"@repo/config": "workspace:*",
+		"valibot": "^1.0.0"
+	}
+}

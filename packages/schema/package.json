@@ -1,0 +1,19 @@
+{
+	"name": "@repo/schema",
+	"version": "0.0.0",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"test": "vitest run",
+		"type-check": "tsc --noEmit"
+	},
+	"exports": {
+		".": "./src/index.ts",
+		"./id": "./src/id.ts",
+		"./pagination": "./src/pagination.ts",
+		"./common": "./src/common.ts"
+	},
+	"dependencies": {
+		"valibot": "^1.0.0"
+	}
+}

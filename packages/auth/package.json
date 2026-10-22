@@ -1,0 +1,38 @@
+{
+	"name": "@repo/auth",
+	"version": "0.0.0",
+	"private": true,
+	"type": "module",
+	"exports": {
+		".": "./src/index.ts",
+		"./server": "./src/server.ts",
+		"./session": "./src/session.ts",
+		"./client": "./src/client.ts",
+		"./cookies": "./src/cookies.ts",
+		"./roles": "./src/roles.ts",
+		"./redirect": "./src/redirect.ts",
+		"./otp-login-form": "./src/otp-login-form.tsx"
+	},
+	"scripts": {
+		"test": "vitest run",
+		"type-check": "tsc --noEmit"
+	},
+	"dependencies": {
+		"better-auth": "^1.2.0",
+		"effect": "^3.14.0",
+		"@repo/config": "workspace:*",
+		"@repo/copy": "workspace:*",
+		"@repo/db": "workspace:*",
+		"@repo/email": "workspace:*",
+		"@repo/ui": "workspace:*"
+	},
+	"peerDependencies": {
+		"next": "^16.2.2",
+		"react": "^19.0.0"
+	},
+	"devDependencies": {
+		"next": "^16.2.2",
+		"react": "^19.0.0",
+		"@types/react": "^19.0.0"
+	}
+}

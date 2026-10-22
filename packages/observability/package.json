@@ -1,0 +1,21 @@
+{
+	"name": "@repo/observability",
+	"version": "0.0.0",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"test": "vitest run",
+		"type-check": "tsc --noEmit"
+	},
+	"exports": {
+		".": "./src/index.ts",
+		"./service": "./src/service.ts",
+		"./logger": "./src/logger.ts",
+		"./sentry": "./src/sentry.ts"
+	},
+	"dependencies": {
+		"effect": "^3.14.0",
+		"posthog-node": "^4.4.0",
+		"@repo/config": "workspace:*"
+	}
+}

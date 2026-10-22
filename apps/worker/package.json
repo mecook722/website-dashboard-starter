@@ -1,0 +1,27 @@
+{
+	"name": "@repo/worker",
+	"version": "0.0.0",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"dev": "bun run --watch src/index.ts",
+		"build": "bun build src/index.ts src/cron-weekly.ts --outdir dist --target bun",
+		"start": "bun run dist/index.js",
+		"cron:weekly": "bun run dist/cron-weekly.js",
+		"cron:weekly:dev": "bun run src/cron-weekly.ts",
+		"lint": "biome check src/",
+		"type-check": "tsc --noEmit"
+	},
+	"dependencies": {
+		"effect": "^3.14.0",
+		"@repo/jobs": "workspace:*",
+		"@repo/email": "workspace:*",
+		"@repo/config": "workspace:*",
+		"@repo/db": "workspace:*",
+		"@repo/observability": "workspace:*"
+	},
+	"devDependencies": {
+		"typescript": "^5.8.0",
+		"@types/react": "^19.0.0"
+	}
+}

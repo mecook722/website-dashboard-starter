@@ -1,0 +1,19 @@
+{
+	"name": "@repo/ratelimit",
+	"version": "0.0.0",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"test": "vitest run",
+		"type-check": "tsc --noEmit"
+	},
+	"exports": {
+		".": "./src/index.ts",
+		"./service": "./src/service.ts"
+	},
+	"dependencies": {
+		"effect": "^3.14.0",
+		"@repo/config": "workspace:*",
+		"@repo/db": "workspace:*"
+	}
+}

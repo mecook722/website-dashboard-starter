@@ -1,0 +1,47 @@
+# dependencies
+node_modules/
+
+# build
+.next/
+dist/
+.turbo/
+*.tsbuildinfo
+
+# env
+.env
+.env.local
+.env.*.local
+
+# secret manager selection (per-developer)
+.secrets-provider
+
+# per-project Railway auth / connection scoping (per-developer)
+.railway-config.json
+
+# project init marker (per-developer clone)
+.initialized
+
+# testing
+coverage/
+playwright-report/
+test-results/
+
+# bun
+bun.lockb
+
+# prisma
+packages/db/node_modules/.prisma/
+
+# storage (local dev uploads)
+uploads/
+apps/*/public/uploads/
+
+# os
+.DS_Store
+Thumbs.db
+
+# deciduous
+.deciduous/deciduous.db
+
+# Deciduous database (local)
+.deciduous/

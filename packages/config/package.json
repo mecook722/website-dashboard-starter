@@ -1,0 +1,20 @@
+{
+	"name": "@repo/config",
+	"version": "0.0.0",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"test": "vitest run",
+		"type-check": "tsc --noEmit"
+	},
+	"exports": {
+		".": "./src/index.ts",
+		"./env": "./src/env.ts",
+		"./service": "./src/config.service.ts",
+		"./meta": "./src/meta.ts"
+	},
+	"dependencies": {
+		"valibot": "^1.0.0",
+		"effect": "^3.14.0"
+	}
+}

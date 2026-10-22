@@ -1,0 +1,88 @@
+services:
+  postgres:
+    image: postgres:17
+    container_name: starter-postgres
+    ports:
+      # Host port is overridable: `bun run kickoff` sets PG_PORT (honoring an override or
+      # auto-picking a free port when 5432 is busy). Container port stays 5432.
+      - "${PG_PORT:-5432}:5432"
+    environment:
+      POSTGRES_USER: starter
+      POSTGRES_PASSWORD: starter
+      POSTGRES_DB: starter
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U starter"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  # Local email capture (replaces Resend)
+  mailpit:
+    image: axllent/mailpit:latest
+    container_name: starter-mailpit
+    ports:
+      - "1025:1025"
+      - "8025:8025"
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost:8025/api/v1/info"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    profiles:
+      - email
+
+  # Local S3-compatible storage (replaces Cloudflare R2)
+  minio:
+    image: minio/minio:latest
+    container_name: starter-minio
+    command: server /data --console-address ":9001"
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    environment:
+      MINIO_ROOT_USER: starter
+      MINIO_ROOT_PASSWORD: starter-minio-password
+    volumes:
+      - miniodata:/data
+    healthcheck:
+      test: ["CMD", "mc", "ready", "local"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    profiles:
+      - storage
+
+  # One-shot: wait for MinIO, create the bucket, make it publicly readable, then exit
+  minio-init:
+    image: minio/mc:latest
+    container_name: starter-minio-init
+    depends_on:
+      - minio
+    entrypoint: >
+      /bin/sh -c "
+      until mc alias set local http://minio:9000 starter starter-minio-password 2>/dev/null; do sleep 1; done;
+      mc mb --ignore-existing local/starter-bucket;
+      mc anonymous set download local/starter-bucket;
+      "
+    profiles:
+      - storage
+
+  # Local Redis for the BullMQ jobs queue
+  redis:
+    image: redis:7
+    container_name: starter-redis
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    profiles:
+      - jobs
+
+volumes:
+  pgdata:
+  miniodata:
