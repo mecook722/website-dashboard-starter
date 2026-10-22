@@ -2,7 +2,33 @@
 
 Our starting point for every website, dashboard or app. It's built on [dpcleitao/ai_starter_repo](https://github.com/dpcleitao/ai_starter_repo) (MIT), with our own kickoff, pre-launch and launch process added.
 
-**Starting a project:** click **Use this template** on GitHub, clone the new repo, open Claude Code in it and run `/project-kickoff`. It asks the setup questions (website or app, login, CMS, payments, design source and so on), writes `PROJECT.md`, and sets up only what the project needs. Before launch, run `/pre-launch-check` on staging; after go-live, follow `docs/LAUNCH-PLAN.md` and run `/launch-check` on the live domain. The rules are in [`CLAUDE.md`](CLAUDE.md#project-lifecycle-kickoff-pre-launch-launch).
+## Start a new project
+
+You don't need to install anything. Claude Code in the cloud has everything the project needs.
+
+1. **Make the repo.** On this page, click **Use this template → Create a new repository**. Name it after the project (for example `client-website`), choose **Private**, and click **Create repository**.
+2. **Open it in Claude Code.** Go to [claude.ai/code](https://claude.ai/code), start a new session and pick the new repo.
+3. **Type `/project-kickoff`.** Claude asks the setup questions: website or app, content editing, login, payments, design source, email, domains and accounts. Most answers can be "default".
+4. **Claude sets the project up.** It names the project, removes what the project doesn't need, writes `PROJECT.md` (every setup decision) and `docs/LAUNCH-PLAN.md`, and finishes with a **Still needed** list.
+5. **Work through the Still needed list.** These are the things only you can do: creating the Doppler, Railway, PostHog and Resend projects, and putting keys into Doppler. Claude walks you through each one. Never paste keys into the chat.
+6. **Build.** Every new session reads `PROJECT.md`, so nothing is set up twice.
+7. **Before launch:** run `/pre-launch-check` against staging. **At launch:** follow `docs/LAUNCH-PLAN.md`, then run `/launch-check` on the live domain.
+
+If you forget step 3, Claude runs the kickoff anyway: [`CLAUDE.md`](CLAUDE.md#project-lifecycle-kickoff-pre-launch-launch) tells it to start there whenever `PROJECT.md` is missing.
+
+### Running it on your own computer (optional)
+
+Only needed to preview or develop offline. Install these once; they cover every project:
+
+```bash
+curl -fsSL https://bun.sh/install | bash
+brew install --cask docker         # Docker Desktop, for the local database
+brew install dopplerhq/cli/doppler
+```
+
+Then, in a project: `bun install`, `bun run kickoff`, `bun run dev`, and open http://localhost:3000.
+
+---
 
 The rest of this README is the original starter's documentation.
 
