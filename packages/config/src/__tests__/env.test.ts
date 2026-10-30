@@ -20,8 +20,15 @@ describe("parseEnv", () => {
 		expect(result.NODE_ENV).toBe("development");
 	});
 
-	it("throws on missing DATABASE_URL", () => {
-		expect(() => parseEnv({ ...validCore, DATABASE_URL: undefined })).toThrow(
+	it("parses with no database or login vars (a simple website)", () => {
+		const result = parseEnv({});
+		expect(result.DATABASE_URL).toBeUndefined();
+		expect(result.BETTER_AUTH_SECRET).toBeUndefined();
+		expect(result.BETTER_AUTH_URL).toBeUndefined();
+	});
+
+	it("throws on a malformed DATABASE_URL", () => {
+		expect(() => parseEnv({ ...validCore, DATABASE_URL: "not-a-url" })).toThrow(
 			"Invalid environment variables",
 		);
 	});

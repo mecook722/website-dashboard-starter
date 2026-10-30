@@ -1,15 +1,16 @@
 import * as v from "valibot";
 import { secretMeta } from "./meta";
 
+// The database and login vars are optional here: a simple website has neither. Prisma and
+// Better Auth read them directly and fail loudly at first use, so a dashboard or app that
+// forgets them still breaks visibly. When set, they must be well-formed.
 const coreSchema = v.object({
 	DATABASE_URL: v.pipe(
-		v.string(),
-		v.url(),
+		v.optional(v.pipe(v.string(), v.url())),
 		secretMeta({ scope: "shared", sensitive: true, description: "PostgreSQL connection string" }),
 	),
 	BETTER_AUTH_SECRET: v.pipe(
-		v.string(),
-		v.minLength(32),
+		v.optional(v.pipe(v.string(), v.minLength(32))),
 		secretMeta({
 			scope: "shared",
 			sensitive: true,
@@ -17,8 +18,7 @@ const coreSchema = v.object({
 		}),
 	),
 	BETTER_AUTH_URL: v.pipe(
-		v.string(),
-		v.url(),
+		v.optional(v.pipe(v.string(), v.url())),
 		secretMeta({ scope: "shared", sensitive: false, description: "Better Auth base URL" }),
 	),
 	NEXT_PUBLIC_BETTER_AUTH_URL: v.pipe(
