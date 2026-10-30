@@ -30,6 +30,19 @@ validates the manifest shape.
 
 ## [Unreleased]
 
+### Changed
+
+- **Local-first project lifecycle; simple websites run with no database.** <!-- changelog-id: local-first-lifecycle -->
+  Projects start on the user's computer and set up accounts only when publishing. `/project-kickoff`
+  asks a few questions (name, type, pages, design, login for apps), removes what the type doesn't need and
+  starts a local preview. New `save-to-github` and `go-live` skills hold the deferred steps: GitHub, the
+  publishing questions, launch basics, Doppler, Railway, PostHog, Resend and Turnstile, then staging and
+  `/pre-launch-check`. `DATABASE_URL`, `BETTER_AUTH_SECRET` and `BETTER_AUTH_URL` are now optional in
+  `AppConfig` (still validated when set). Both `CLAUDE.md` files gain a "Talking to the user" section for
+  non-engineers.
+  **Adopt:** recommended · manual · risk low. Copy the skills and `CLAUDE.md` sections, make the three
+  vars optional in `packages/config/src/env.ts`, then run `bun run secrets:generate`.
+
 ### Added
 
 - **Admin owns its own OTP login + smart routing (no bounce to the app).** <!-- changelog-id: admin-login-and-routing -->

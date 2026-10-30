@@ -2,22 +2,24 @@
 
 > _A product built on the [ai_starter_repo](https://github.com/dpcleitao/ai_starter_repo) foundation. **Replace this line** with a sentence about what you're building._
 
-Runs locally on just PostgreSQL + Better Auth. Every other integration is optional and degrades to a safe local fallback until you wire it up.
+Runs on your computer with no accounts or keys: a simple website needs nothing but Bun, and a dashboard or app adds a local Postgres. Every other integration degrades to a safe local stand-in until `/go-live` wires it up.
 
 ## Project lifecycle
 
-1. **Kickoff:** `/project-kickoff` in Claude Code. Records every setup decision in [`PROJECT.md`](PROJECT.md).
-2. **Pre-launch:** `/pre-launch-check` against staging.
-3. **Launch:** follow [`docs/LAUNCH-PLAN.md`](docs/LAUNCH-PLAN.md), then `/launch-check` on the live domain.
+1. **Start locally:** `/project-kickoff` in Claude Code. Records the setup decisions in [`PROJECT.md`](PROJECT.md) and starts a local preview.
+2. **Build and review** against the local preview.
+3. **Save to GitHub** when you want a backup or to share it: ask Claude to "save to GitHub".
+4. **Go live:** `/go-live` sets up domains, Doppler, Railway, PostHog, Resend and Turnstile, deploys staging and runs `/pre-launch-check`.
+5. **Launch:** follow [`docs/LAUNCH-PLAN.md`](docs/LAUNCH-PLAN.md), then `/launch-check` on the live domain.
 
 ## Quick start
 
-Prerequisites: [Bun](https://bun.sh) and Docker (for local Postgres).
+Claude runs these for you. Prerequisites: [Bun](https://bun.sh), plus Docker only if the project has a database.
 
 ```bash
 bun install
-bun run kickoff        # boots Postgres, writes .env, runs migrations + seed
-bun run dev            # web :3000 · admin :3001 · cms :3002
+bun run kickoff        # database projects only: boots Postgres, writes .env, runs migrations + seed
+bun run dev            # web :3000 · admin :3001 · cms :3002 (whichever exist)
 ```
 
 Add optional backends to the local stack as you need them:

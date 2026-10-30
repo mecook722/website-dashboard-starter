@@ -1,6 +1,6 @@
 # Launch plan: <domain>
 
-What has to happen to put this project live, in order. `/project-kickoff` copies this file to `docs/LAUNCH-PLAN.md` and fills in the placeholders; mark anything that doesn't apply as N/A rather than deleting it. **Don't touch DNS or the old site's domain settings until the owner says go, and don't cancel the old host until the new site is live and checked.** When something new comes up for launch, add it here.
+What has to happen to put this project live, in order. `/go-live` copies this file to `docs/LAUNCH-PLAN.md` and fills in the placeholders; mark anything that doesn't apply as N/A rather than deleting it. **Don't touch DNS or the old site's domain settings until the owner says go, and don't cancel the old host until the new site is live and checked.** When something new comes up for launch, add it here.
 
 ## 1. Set up (no DNS changes)
 

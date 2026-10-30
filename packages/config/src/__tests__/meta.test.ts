@@ -27,8 +27,9 @@ describe("getEnvManifest", () => {
 		expect(manifest.BETTER_AUTH_URL.sensitive).toBe(false);
 	});
 
-	it("marks required correctly", () => {
-		expect(manifest.DATABASE_URL.required).toBe(true);
+	it("marks optional vars as not required", () => {
+		// The database and login vars are optional so a simple website runs without them.
+		expect(manifest.DATABASE_URL.required).toBe(false);
 		expect(manifest.RESEND_API_KEY.required).toBe(false);
 	});
 
@@ -67,6 +68,7 @@ describe("secretMeta on ad-hoc schemas", () => {
 		const m = getEnvManifest(schema);
 		expect(m.FOO.scope).toBe("shared");
 		expect(m.FOO.description).toBe("test");
+		expect(m.FOO.required).toBe(true);
 		expect(m.BAR.required).toBe(false);
 		expect(m.BAR.scope).toEqual(["web"]);
 	});

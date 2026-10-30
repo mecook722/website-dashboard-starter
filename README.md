@@ -4,29 +4,25 @@ Our starting point for every website, dashboard or app. It's built on [dpcleitao
 
 ## Start a new project
 
-You don't need to install anything. Claude Code in the cloud has everything the project needs.
+Projects start on your own computer, so you see every change in your browser straight away. GitHub and the hosting accounts come later, when it's ready to publish.
 
-1. **Make the repo.** On this page, click **Use this template → Create a new repository**. Name it after the project (for example `client-website`), choose **Private**, and click **Create repository**.
-2. **Open it in Claude Code.** Go to [claude.ai/code](https://claude.ai/code), start a new session and pick the new repo.
-3. **Type `/project-kickoff`.** Claude asks the setup questions: website or app, content editing, login, payments, design source, email, domains and accounts. Most answers can be "default".
-4. **Claude sets the project up.** It names the project, removes what the project doesn't need, writes `PROJECT.md` (every setup decision) and `docs/LAUNCH-PLAN.md`, and finishes with a **Still needed** list.
-5. **Work through the Still needed list.** These are the things only you can do: creating the Doppler, Railway, PostHog and Resend projects, and putting keys into Doppler. Claude walks you through each one. Never paste keys into the chat.
-6. **Build.** Every new session reads `PROJECT.md`, so nothing is set up twice.
-7. **Before launch:** run `/pre-launch-check` against staging. **At launch:** follow `docs/LAUNCH-PLAN.md`, then run `/launch-check` on the live domain.
+### Once per Mac
 
-If you forget step 3, Claude runs the kickoff anyway: [`CLAUDE.md`](CLAUDE.md#project-lifecycle-kickoff-pre-launch-launch) tells it to start there whenever `PROJECT.md` is missing.
+1. Install the **Claude desktop app** and sign in.
+2. That's it. Claude installs the developer tools it needs (it asks first). If a project needs a database (a dashboard, app, or site with editable content), Claude will ask you to install **Docker Desktop** from docker.com.
 
-### Running it on your own computer (optional)
+### For each project
 
-Only needed to preview or develop offline. Install these once; they cover every project:
+1. **Get the starter.** On this repo's GitHub page, click **Code → Download ZIP**. Unzip it, move the folder to where you keep projects, and rename it after the project (for example `client-website`).
+2. **Open it in Claude.** In the Claude desktop app, start a new Code session and choose that folder.
+3. **Say "start a new project"** (or type `/project-kickoff`). Claude asks a few questions: the name, what kind of project it is (simple website, website with editable content, dashboard or app, AI app), the pages, and the design. Most answers can be "default".
+4. **Look at it.** Claude sets the project up, removes what it doesn't need, and gives you a link (http://localhost:3000) to open in your browser. It updates as Claude works.
+5. **Build it together.** Ask for changes and review them in the browser. Claude saves a checkpoint after each round you're happy with.
+6. **Save to GitHub** whenever you want a backup or to share the code: just say "save to GitHub". The first time, Claude will ask you to sign in to GitHub once.
+7. **Go live.** When you're ready to publish, type `/go-live`. Claude asks about the domain, email, analytics and accounts, then sets up Doppler, Railway, PostHog, Resend and Cloudflare, puts a staging site up and runs `/pre-launch-check`. Never paste keys into the chat; Claude shows you where they go in Doppler.
+8. **Launch.** Follow `docs/LAUNCH-PLAN.md`, then run `/launch-check` on the live domain.
 
-```bash
-curl -fsSL https://bun.sh/install | bash
-brew install --cask docker         # Docker Desktop, for the local database
-brew install dopplerhq/cli/doppler
-```
-
-Then, in a project: `bun install`, `bun run kickoff`, `bun run dev`, and open http://localhost:3000.
+Every session reads `PROJECT.md`, so nothing is set up twice. If you skip step 3, Claude runs the kickoff anyway: [`CLAUDE.md`](CLAUDE.md#project-lifecycle-start-local-then-go-live) tells it to start there whenever `PROJECT.md` is missing.
 
 ---
 

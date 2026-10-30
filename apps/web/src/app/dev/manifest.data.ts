@@ -10,14 +10,14 @@ export interface ManifestEntry {
 }
 
 export const MANIFEST: readonly ManifestEntry[] = [
-	{ name: "BETTER_AUTH_SECRET", scope: "shared", sensitive: true, required: true, publicExposed: false, description: "Better Auth signing secret (min 32 chars)" },
-	{ name: "BETTER_AUTH_URL", scope: "shared", sensitive: false, required: true, publicExposed: false, description: "Better Auth base URL" },
-	{ name: "DATABASE_URL", scope: "shared", sensitive: true, required: true, publicExposed: false, description: "PostgreSQL connection string" },
 	{ name: "AUTH_COOKIE_DOMAIN", scope: "shared", sensitive: false, required: false, publicExposed: false, description: "Leading-dot domain shared by web + admin (e.g. .example.com). Leave unset in dev." },
 	{ name: "AUTH_TRUSTED_ORIGINS", scope: "shared", sensitive: false, required: false, publicExposed: false, description: "Comma-separated absolute URLs allowed to share the session (e.g. https://example.com,https://admin.example.com)" },
+	{ name: "BETTER_AUTH_SECRET", scope: "shared", sensitive: true, required: false, publicExposed: false, description: "Better Auth signing secret (min 32 chars)" },
+	{ name: "BETTER_AUTH_URL", scope: "shared", sensitive: false, required: false, publicExposed: false, description: "Better Auth base URL" },
 	{ name: "CLOUDFLARE_QUEUE_TOKEN", scope: ["worker"], sensitive: true, required: false, publicExposed: false, description: "Cloudflare Queue access token" },
 	{ name: "CLOUDFLARE_QUEUE_URL", scope: ["worker"], sensitive: false, required: false, publicExposed: false, description: "Cloudflare Queue URL" },
 	{ name: "CMS_URL", scope: ["web"], sensitive: false, required: false, publicExposed: false, description: "Base URL of the Payload CMS for server-side content fetches (e.g. http://localhost:3002). Unset = web uses fallbacks" },
+	{ name: "DATABASE_URL", scope: "shared", sensitive: true, required: false, publicExposed: false, description: "PostgreSQL connection string" },
 	{ name: "EMAIL_FROM", scope: ["web","worker"], sensitive: false, required: false, publicExposed: false, description: "Default From: address" },
 	{ name: "LOCAL_UPLOADS_DIR", scope: "shared", sensitive: false, required: false, publicExposed: false, description: "Optional override for LocalStorageLive uploads dir. Defaults to <cwd>/public/uploads." },
 	{ name: "NEXT_PUBLIC_BETTER_AUTH_URL", scope: ["web","admin"], sensitive: false, required: false, publicExposed: true, description: "Better Auth base URL exposed to the browser. Required for admin (cross-origin); web falls back to its own origin." },

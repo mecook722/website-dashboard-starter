@@ -11,14 +11,12 @@ test.describe("Feedback", () => {
 		const testUser = {
 			name: "Feedback E2E User",
 			email: `e2e-feedback-${Date.now()}@test.com`,
-			password: "securepassword123",
 		};
 
-		// Register, then verify the emailed OTP (required before sign-in is possible).
+		// Register (name + email, no password), then enter the emailed OTP to create the account and sign in.
 		await page.goto("/register");
 		await page.fill('input[name="name"]', testUser.name);
 		await page.fill('input[name="email"]', testUser.email);
-		await page.fill('input[name="password"]', testUser.password);
 		await page.click('button[type="submit"]');
 		await expect(page.locator('input[name="code"]')).toBeVisible({ timeout: 10000 });
 		await page.fill('input[name="code"]', await fetchOtp(request, testUser.email));
