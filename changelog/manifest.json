@@ -7,6 +7,34 @@
 	},
 	"entries": [
 		{
+			"id": "local-first-lifecycle",
+			"date": "2026-10-30",
+			"version": "Unreleased",
+			"type": "changed",
+			"area": "docs",
+			"title": "Local-first project lifecycle; simple websites run with no database",
+			"description": "Projects now start on the user's computer and only set up accounts when publishing. /project-kickoff is cut to a few questions (name, type: simple website / website with editable content / dashboard or app / AI app, pages, design source, login for apps), runs init with --secrets none, removes what the type doesn't need and starts a local preview. New save-to-github skill puts a local project on a private GitHub repo. New go-live skill holds the deferred publishing questions (domain, email, analytics, payments, accounts), the launch basics (site URL, noindex, robots, sitemap, metadata, Turnstile), the Doppler switch and the Railway/PostHog/Resend/Turnstile setup, ending at staging + /pre-launch-check. DATABASE_URL, BETTER_AUTH_SECRET and BETTER_AUTH_URL become optional in the AppConfig schema (still validated when set), so a website with no database can run server actions such as a contact form; Prisma and Better Auth still fail loudly at first use when a project that needs them lacks them. .env.example no longer emits changeme- placeholders for those three. Both CLAUDE.md files gain a 'Talking to the user' section (explain every command in plain language for non-engineers) and the new lifecycle; README getting-started is rewritten for the Claude desktop app on a Mac.",
+			"adopt": {
+				"applicable": true,
+				"automatic": false,
+				"recommendation": "recommended",
+				"action": "Copy the three skills and the CLAUDE.md lifecycle and 'Talking to the user' sections. Make the three core vars optional in packages/config/src/env.ts, then run bun run secrets:generate. If your project has a database or login, nothing else changes: keep those vars set.",
+				"files": [
+					".claude/skills/project-kickoff/SKILL.md",
+					".claude/skills/save-to-github/SKILL.md",
+					".claude/skills/go-live/SKILL.md",
+					"CLAUDE.md",
+					"packages/init/templates/product-build/CLAUDE.md",
+					"packages/init/templates/product-build/README.md",
+					"README.md",
+					"docs/templates/PROJECT.md",
+					"docs/templates/LAUNCH-PLAN.md",
+					"packages/config/src/env.ts"
+				],
+				"risk": "low"
+			}
+		},
+		{
 			"id": "analytics-error-decision-rules",
 			"date": "2026-07-05",
 			"version": "Unreleased",

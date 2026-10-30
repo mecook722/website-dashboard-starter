@@ -10,15 +10,28 @@ Your job: make the smallest correct change that fits the existing architecture, 
 
 ---
 
-## Project lifecycle: kickoff, pre-launch, launch
+## Talking to the user
 
-Every project made from this starter goes through the same three gates. They are not optional.
+The people using this starter are mostly not engineers. Explain everything as you would to a bright ten-year-old: short sentences, everyday words, and a comparison from ordinary life where it helps. Don't be patronising, and don't skip what matters.
 
-1. **Kickoff.** If `PROJECT.md` doesn't exist at the repo root, run the `project-kickoff` skill (`/project-kickoff`) before any other work, including `/product-frame`. It asks the setup questions (type, data, login, CMS, payments, design source, email, uploads, jobs, domains, accounts), writes `PROJECT.md` and `docs/LAUNCH-PLAN.md` from `docs/templates/`, runs `init`, and removes what the project doesn't need. Once `PROJECT.md` exists, read it before starting work and keep it current when a decision changes.
-2. **Pre-launch.** Before staging is signed off, run the `pre-launch-check` skill against staging.
-3. **Launch.** Follow `docs/LAUNCH-PLAN.md`, then run the `launch-check` skill on the live domain.
+- **Before you run a command, say in one plain sentence what it does and why it's needed now.** For example: "`bun install` fetches all the ready-made building blocks this project uses, like getting the ingredients before you cook. It doesn't change your site." Then run it.
+- **After it runs, say what happened** in a sentence: it worked, or what went wrong and what you'll do about it. Don't paste raw output unless they ask.
+- **Say whether anything left their computer.** Make it clear when a step only affects their computer, and when it sends something to the internet or an account (pushing to GitHub, deploying, creating a Doppler or Railway project).
+- **Explain a technical word the first time you use it**, such as repository, commit, deploy, environment variable or database. After that you can use it freely.
+- **Run commands for them.** Only ask them to type in the Terminal when a step can't be done any other way (for example signing in to GitHub), and then give the exact text to copy and say what they'll see.
+- If they ask what something is, answer the plain version first, then offer more detail.
 
-Always on, whatever the project type: Doppler for secrets (`dev`, `stg`, `prd`; never set variables straight in Railway), PostHog for analytics and error tracking, Resend + React Email, Railway hosting, shadcn/ui, Cloudflare Turnstile on every public form, and the cookie consent banner. Use the `use-railway` skill for Railway work.
+## Project lifecycle: start local, then go live
+
+Every project made from this starter goes through the same stages, in order.
+
+1. **Start on the computer.** If `PROJECT.md` doesn't exist at the repo root, run the `project-kickoff` skill (`/project-kickoff`) before any other work, including `/product-frame`. It asks a few questions (name, type, pages, design source, and login for apps), writes `PROJECT.md`, runs `init`, removes what the project doesn't need and starts a local preview. No accounts or keys at this stage. Once `PROJECT.md` exists, read it before starting work and keep it current when a decision changes.
+2. **Build and review locally.** Iterate against the local preview and commit locally after each round the user is happy with. Every service runs on its local stand-in (see Core mode below).
+3. **Save to GitHub** when the user wants a backup or to share the code: the `save-to-github` skill.
+4. **Go live.** When the user is ready to publish, run the `go-live` skill (`/go-live`). It asks the publishing questions (domains, email, analytics, accounts), writes `docs/LAUNCH-PLAN.md`, adds the launch basics, sets up Doppler, Railway, PostHog, Resend and Turnstile, deploys staging, and runs the `pre-launch-check` skill against it.
+5. **Launch.** Follow `docs/LAUNCH-PLAN.md`, then run the `launch-check` skill on the live domain.
+
+Always on once a project goes live, whatever its type: Doppler for secrets (`dev`, `stg`, `prd`; never set variables straight in Railway), PostHog for analytics and error tracking, Resend + React Email, Railway hosting, shadcn/ui, Cloudflare Turnstile on every public form, and the cookie consent banner. Use the `use-railway` skill for Railway work.
 
 ---
 
@@ -176,7 +189,7 @@ Structural UI text → `packages/copy`. Editor-owned content → Payload. (Detai
 
 ## Core Mode
 
-The app must keep running in **Core mode**: locally with only Next.js + PostgreSQL + Prisma + Better Auth (3 env vars: `DATABASE_URL`, `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL`). Optional integrations degrade gracefully:
+The app must keep running in **Core mode**: locally with only Next.js (no env vars) for a simple website, plus PostgreSQL + Prisma + Better Auth (3 env vars: `DATABASE_URL`, `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL`) for a project with a database or login. Those three are optional in `AppConfig`; Prisma and Better Auth fail loudly at first use when a project that needs them is missing them. Optional integrations degrade gracefully:
 
 | Service | Fallback |
 |---|---|

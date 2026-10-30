@@ -1,22 +1,27 @@
 # PROJECT.md
 
-Filled in by `/project-kickoff`. Claude reads this before any work in this repo, and the launch skills use it to decide which checks apply. Keep it current: when a decision changes, change it here.
+Started by `/project-kickoff` and completed by `/go-live`. Claude reads this before any work in this repo, and the launch skills use it to decide which checks apply. Keep it current: when a decision changes, change it here.
 
 ## What it is
 
 - **Name:**
 - **One line:** what it is, and who it's for
-- **Type:** Website / Dashboard or app / Both
+- **Type:** Simple website / Website with editable content / Dashboard or app / AI app
+- **Stage:** Local / On GitHub / Going live / Live
+- **Pages or main screens:**
 - **Client / owner:**
 
 ## Stack decisions
 
+Kickoff decides the first rows (database, login, CMS, design). The rest are filled in at `/go-live`; until then every service runs on its local stand-in.
+
 | Area | Decision | Notes |
 |---|---|---|
-| Database | Postgres + Prisma: yes | Always on |
+| Database | None / Postgres + Prisma | Websites without editable content don't need one |
 | Login | None / Better Auth (magic link, password, Google) | Roles: |
 | CMS | None / Payload | Who edits: |
 | Payments | None / Stripe one-off / Stripe subscriptions | |
+| AI | None / AI module (provider: ) | AI apps only |
 | Design source | shadcn defaults / client brand tokens / Figma | Link: |
 | Email | Resend + React Email | Sends: · From: |
 | File uploads | None / Cloudflare R2 | |
