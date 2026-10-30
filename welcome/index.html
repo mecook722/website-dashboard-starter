@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Starter Repo — Getting Started</title>
+<style>
+  :root {
+    --bg: #0a0a0a;
+    --surface: #141414;
+    --surface-2: #1e1e1e;
+    --border: #2a2a2a;
+    --text: #e4e4e7;
+    --text-muted: #8b8b8e;
+    --accent: #3b82f6;
+    --accent-dim: rgba(59,130,246,0.15);
+    --green: #22c55e;
+    --green-dim: rgba(34,197,94,0.15);
+    --amber: #f59e0b;
+    --amber-dim: rgba(245,158,11,0.15);
+    --mono: 'SF Mono', 'Cascadia Code', 'Fira Code', monospace;
+    --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .container {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* Nav */
+  nav {
+    border-bottom: 1px solid var(--border);
+    padding: 16px 0;
+  }
+  nav .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  nav .logo {
+    font-weight: 700;
+    font-size: 16px;
+    color: var(--text);
+    text-decoration: none;
+  }
+  nav .links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 14px;
+    margin-left: 24px;
+    transition: color 0.15s;
+  }
+  nav .links a:hover { color: var(--text); }
+
+  /* Hero */
+  .hero {
+    padding: 80px 0 60px;
+    text-align: center;
+  }
+  .hero h1 {
+    font-size: 48px;
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 20px;
+    background: linear-gradient(135deg, var(--text) 0%, var(--text-muted) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .hero p {
+    font-size: 18px;
+    color: var(--text-muted);
+    max-width: 600px;
+    margin: 0 auto 40px;
+  }
+  .hero .tagline {
+    font-size: 14px;
+    color: var(--accent);
+    font-family: var(--mono);
+    margin-bottom: 12px;
+  }
+
+  /* Terminal */
+  .terminal {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    text-align: left;
+    margin: 40px 0;
+  }
+  .terminal-header {
+    background: var(--surface);
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+  .terminal-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--border);
+  }
+  .terminal-dot.red { background: #ff5f57; }
+  .terminal-dot.yellow { background: #febc2e; }
+  .terminal-dot.green { background: #28c840; }
+  .terminal-title {
+    color: var(--text-muted);
+    font-size: 12px;
+    font-family: var(--mono);
+    margin-left: 8px;
+  }
+  .terminal-body {
+    padding: 20px;
+    font-family: var(--mono);
+    font-size: 14px;
+    line-height: 1.8;
+  }
+  .terminal-body .prompt { color: var(--green); }
+  .terminal-body .cmd { color: var(--text); }
+  .terminal-body .comment { color: var(--text-muted); }
+  .terminal-body .output { color: var(--text-muted); opacity: 0.8; }
+  .terminal-body .success { color: var(--green); }
+  .terminal-body .flag { color: var(--amber); }
+
+  /* Flow section */
+  .flow {
+    padding: 60px 0;
+  }
+  .flow h2 {
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+  .flow > p {
+    color: var(--text-muted);
+    margin-bottom: 40px;
+    font-size: 16px;
+  }
+
+  .flow-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    position: relative;
+  }
+  .flow-step {
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    gap: 20px;
+    position: relative;
+  }
+  .flow-step::before {
+    content: '';
+    position: absolute;
+    left: 27px;
+    top: 56px;
+    bottom: -1px;
+    width: 2px;
+    background: var(--border);
+  }
+  .flow-step:last-child::before { display: none; }
+
+  .step-marker {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 18px;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 1;
+  }
+  .step-marker.blue { background: var(--accent-dim); color: var(--accent); }
+  .step-marker.green { background: var(--green-dim); color: var(--green); }
+  .step-marker.amber { background: var(--amber-dim); color: var(--amber); }
+
+  .step-content {
+    padding-bottom: 40px;
+  }
+  .step-content h3 {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .step-content p {
+    color: var(--text-muted);
+    font-size: 15px;
+    margin-bottom: 12px;
+  }
+  .step-content code {
+    font-family: var(--mono);
+    font-size: 13px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    padding: 2px 8px;
+    border-radius: 4px;
+    color: var(--accent);
+  }
+
+  /* Feature grid */
+  .features {
+    padding: 60px 0;
+    border-top: 1px solid var(--border);
+  }
+  .features h2 {
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+  .features > p {
+    color: var(--text-muted);
+    margin-bottom: 40px;
+  }
+  .feature-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  @media (max-width: 640px) {
+    .feature-grid { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 32px; }
+  }
+  .feature-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    transition: border-color 0.15s;
+  }
+  .feature-card:hover { border-color: #444; }
+  .feature-card h4 {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .feature-card p {
+    color: var(--text-muted);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .feature-card .badge {
+    display: inline-block;
+    font-size: 11px;
+    font-family: var(--mono);
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-bottom: 12px;
+  }
+  .badge.core { background: var(--green-dim); color: var(--green); }
+  .badge.integrated { background: var(--amber-dim); color: var(--amber); }
+  .badge.tooling { background: var(--accent-dim); color: var(--accent); }
+
+  /* Skills section */
+  .skills {
+    padding: 60px 0;
+    border-top: 1px solid var(--border);
+  }
+  .skills h2 {
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+  .skills > p {
+    color: var(--text-muted);
+    margin-bottom: 40px;
+  }
+  .skill-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
+  }
+  @media (max-width: 768px) {
+    .skill-cards { grid-template-columns: 1fr; }
+  }
+  .skill-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    text-align: center;
+  }
+  .skill-card .icon {
+    font-size: 32px;
+    margin-bottom: 12px;
+  }
+  .skill-card h4 {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .skill-card p {
+    color: var(--text-muted);
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .skill-card code {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--accent);
+    display: block;
+    margin-top: 8px;
+  }
+
+  /* CTA */
+  .cta {
+    padding: 80px 0;
+    text-align: center;
+    border-top: 1px solid var(--border);
+  }
+  .cta h2 {
+    font-size: 36px;
+    font-weight: 700;
+    margin-bottom: 16px;
+  }
+  .cta p {
+    color: var(--text-muted);
+    font-size: 16px;
+    margin-bottom: 32px;
+  }
+  .cta-cmd {
+    display: inline-block;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px 32px;
+    font-family: var(--mono);
+    font-size: 16px;
+    color: var(--green);
+  }
+
+  /* Footer */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 24px 0;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 13px;
+  }
+  footer a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="container">
+    <a href="#" class="logo">starter-repo</a>
+    <div class="links">
+      <a href="#how-it-works">How It Works</a>
+      <a href="#what-you-get">What You Get</a>
+      <a href="#skills">Skills</a>
+      <a href="#why-this">vs Supabase</a>
+      <a href="#get-started">Get Started</a>
+    </div>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="container">
+    <div class="tagline">clone &rarr; kickoff &rarr; build</div>
+    <h1>Start every project with a production-ready foundation</h1>
+    <p>A Next.js monorepo starter with auth, typed services, graceful fallbacks, and AI-native workflows built in. Set 3 env vars and go.</p>
+
+    <div class="terminal">
+      <div class="terminal-header">
+        <div class="terminal-dot red"></div>
+        <div class="terminal-dot yellow"></div>
+        <div class="terminal-dot green"></div>
+        <span class="terminal-title">terminal</span>
+      </div>
+      <div class="terminal-body">
+        <div><span class="prompt">$</span> <span class="cmd">git clone &lt;this-repo&gt; my-project && cd my-project</span></div>
+        <div><span class="prompt">$</span> <span class="cmd">bun run kickoff</span></div>
+        <br>
+        <div><span class="success">[ok]</span> <span class="output">Local PostgreSQL detected</span></div>
+        <div><span class="success">[ok]</span> <span class="output">Generated BETTER_AUTH_SECRET</span></div>
+        <div><span class="success">[ok]</span> <span class="output">Created .env with core variables</span></div>
+        <div><span class="success">[ok]</span> <span class="output">Prisma client generated</span></div>
+        <div><span class="success">[ok]</span> <span class="output">Database migrated</span></div>
+        <div><span class="success">[ok]</span> <span class="output">All tests passing</span></div>
+        <br>
+        <div><span class="success">━━━ Setup complete! ━━━</span></div>
+        <br>
+        <div><span class="prompt">$</span> <span class="cmd">bun run dev</span></div>
+        <div><span class="output">web:    http://localhost:3000  ✓ Ready</span></div>
+        <div><span class="output">admin:  http://localhost:3001  ✓ Ready</span></div>
+        <div><span class="output">cms:    http://localhost:3002  ✓ Ready</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="flow" id="how-it-works">
+  <div class="container">
+    <h2>How it works</h2>
+    <p>Three phases from clone to shipping features.</p>
+
+    <div class="flow-steps">
+      <div class="flow-step">
+        <div class="step-marker blue">1</div>
+        <div class="step-content">
+          <h3>Frame your product</h3>
+          <p><strong>New project?</strong> The <code>/product-frame</code> skill helps you describe what you're building — users, integrations, future direction — and produces a product brief that guides everything after.</p>
+          <p><strong>Existing app?</strong> The <code>/migration-intake</code> skill scans your codebase, maps it to this foundation, and produces a migration or rebuild brief. Migrate (preserve everything) or rebuild (rethink from scratch).</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="step-marker green">2</div>
+        <div class="step-content">
+          <h3>Scope each feature</h3>
+          <p>When you're ready to build, <code>/feature-intake</code> turns vague requests into implementation-ready briefs. It inspects the codebase, checks the decision graph for context, asks focused questions, and produces acceptance criteria.</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="step-marker amber">3</div>
+        <div class="step-content">
+          <h3>Build with full context</h3>
+          <p>Every session starts with <code>/recover</code> to load your decision graph. Claude Code knows what you've built, what you decided, and why. No re-explaining.</p>
+          <p>Every architectural decision accumulates in <a href="https://deciduous.dev" style="color:var(--accent)">Deciduous</a> — a living decision graph grounded in your actual commits.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="features" id="what-you-get">
+  <div class="container">
+    <h2>What you get out of the box</h2>
+    <p>Everything works in Core mode with just PostgreSQL and 3 env vars. Enable integrations as you need them.</p>
+
+    <div class="feature-grid">
+      <div class="feature-card">
+        <span class="badge core">core</span>
+        <h4>Authentication</h4>
+        <p>Better Auth with email/password, session management, route protection. Login, register, dashboard, logout — all wired up.</p>
+      </div>
+      <div class="feature-card">
+        <span class="badge core">core</span>
+        <h4>Database</h4>
+        <p>Prisma + PostgreSQL with migrations, seed script, and typed client. Schema lives in a shared package.</p>
+      </div>
+      <div class="feature-card">
+        <span class="badge core">core</span>
+        <h4>UI Components</h4>
+        <p>shadcn/ui shared package with Tailwind v4. Button, Card, Input, Label, Avatar, DropdownMenu ready to use.</p>
+      </div>
+      <div class="feature-card">
+        <span class="badge tooling">effect-ts</span>
+        <h4>Service Layer</h4>
+        <p>Every integration is an Effect service with typed errors, proper lifecycle, and AppConfig dependency injection.</p>
+      </div>
+      <div class="feature-card">
+        <span class="badge integrated">integrated</span>
+        <h4>Analytics &amp; Feature Flags</h4>
+        <p>PostHog for both, separated into independent packages. Falls back to noop/static defaults when unconfigured.</p>
+      </div>
+      <div class="feature-card">
+        <span class="badge integrated">integrated</span>
+        <h4>Observability</h4>
+        <p>PostHog + Sentry SDK exception capture with proper Effect lifecycle, flush on shutdown. Falls back to console.</p>
+      </div>
+      <div class="feature-card">
+        <span class="badge integrated">integrated</span>
+        <h4>Email</h4>
+        <p>Resend + React Email templates. Console fallback locally, or Mailpit via <code>--email</code> flag.</p>
+      </div>
+      <div class="feature-card">
+        <span class="badge integrated">integrated</span>
+        <h4>Storage &amp; Jobs</h4>
+        <p>Cloudflare R2 storage and BullMQ/Redis jobs. Local filesystem + inline execution fallbacks (or MinIO/Redis via <code>--minio</code>/<code>--jobs</code>).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="skills" id="skills">
+  <div class="container">
+    <h2>AI-native workflow</h2>
+    <p>Slash commands built in for Claude Code. Every decision accumulates in a living graph.</p>
+
+    <div class="skill-cards" style="grid-template-columns:1fr 1fr;gap:16px;">
+      <div class="skill-card">
+        <div class="icon">&#127919;</div>
+        <h4>Product Frame</h4>
+        <p>Day-zero conversation. Describe what you're building and get a structured product brief.</p>
+        <code>/product-frame</code>
+      </div>
+      <div class="skill-card">
+        <div class="icon">&#128260;</div>
+        <h4>Migration Intake</h4>
+        <p>Bring an existing app in. Scan, map, and plan — migrate (preserve) or rebuild (rethink).</p>
+        <code>/migration-intake</code>
+      </div>
+      <div class="skill-card">
+        <div class="icon">&#128269;</div>
+        <h4>Feature Intake</h4>
+        <p>Turn vague requests into scoped implementation briefs before any code.</p>
+        <code>/feature-intake</code>
+      </div>
+      <div class="skill-card">
+        <div class="icon">&#127795;</div>
+        <h4>Deciduous</h4>
+        <p>Living decision graph. Every goal, option, decision, and outcome tracked across sessions.</p>
+        <code>/recover</code>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="flow" id="why-this" style="border-top:1px solid var(--border);">
+  <div class="container">
+    <h2>Why this over Supabase?</h2>
+    <p>Supabase gives you a backend in an afternoon. This gives you one you'll still want in a year.</p>
+
+    <div class="flow-steps" style="margin-top:40px;">
+      <div class="flow-step">
+        <div class="step-marker green" style="font-size:14px;width:48px;height:48px;">Own</div>
+        <div class="step-content">
+          <h3>You own the auth</h3>
+          <p>Supabase Auth is their service — their sessions, their tokens, their RLS integration. If you outgrow it, you're migrating users off a platform you don't control.</p>
+          <p style="color:var(--green);">Better Auth runs in your repo. Sessions, password hashing, the user table — all yours. <code>prisma migrate deploy</code> moves everything to any Postgres.</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="step-marker green" style="font-size:14px;width:48px;height:48px;">Pick</div>
+        <div class="step-content">
+          <h3>You pick the vendors</h3>
+          <p>Supabase bundles auth, storage, edge functions, and realtime into one purchase. Convenient until you want Cloudflare R2 instead of their storage, or Resend instead of their email hooks. Swapping one piece means fighting the bundle.</p>
+          <p style="color:var(--green);">Every vendor is behind an Effect service. Swapping PostHog for Amplitude is one file — a new Layer. Your app code doesn't change. Your tests don't change.</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="step-marker green" style="font-size:14px;width:48px;height:48px;">Scale</div>
+        <div class="step-content">
+          <h3>You scale in pieces</h3>
+          <p>Supabase is one platform. Your web app, admin panel, CMS, and workers all share it. When your worker needs more compute, you scale everything.</p>
+          <p style="color:var(--green);">Independent services — web, admin, CMS, worker. Each has its own Railway deploy, its own scaling, its own lifecycle. Add a service by adding a folder.</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="step-marker green" style="font-size:14px;width:48px;height:48px;">Dev</div>
+        <div class="step-content">
+          <h3>You develop without the platform</h3>
+          <p><code style="color:var(--amber);">supabase start</code> pulls Postgres, GoTrue, PostgREST, Storage API, and more. A full platform sim that takes a minute to boot.</p>
+          <p style="color:var(--green);"><code>bun run kickoff</code> needs Postgres and nothing else. Analytics? Console log. Email? Console log. Storage? Local folder. Everything degrades gracefully. Your app boots in seconds and works offline.</p>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:48px;display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:24px;">
+        <h4 style="color:var(--amber);margin-bottom:12px;">Use Supabase when</h4>
+        <p style="color:var(--text-muted);font-size:14px;line-height:1.6;">Weekend project. CRUD with realtime. Solo dev who wants managed everything. You won't need to swap vendors or add independent services.</p>
+      </div>
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:24px;">
+        <h4 style="color:var(--green);margin-bottom:12px;">Use this starter when</h4>
+        <p style="color:var(--text-muted);font-size:14px;line-height:1.6;">Building a product, not a prototype. You want to own your stack, swap vendors freely, deploy services independently, and have typed error handling across the board.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="get-started">
+  <div class="container">
+    <h2>Ready to start?</h2>
+    <p>Clone the repo, run the kickoff script, then tell Claude Code what you're building.</p>
+    <div class="cta-cmd">bun run kickoff</div>
+    <p style="margin-top:24px;font-size:14px;">
+      <strong>New project?</strong> Run <code style="background:var(--surface-2);border:1px solid var(--border);padding:2px 8px;border-radius:4px;color:var(--accent);font-family:var(--mono);">/product-frame</code> to describe your product.
+    </p>
+    <p style="font-size:14px;">
+      <strong>Existing app?</strong> Run <code style="background:var(--surface-2);border:1px solid var(--border);padding:2px 8px;border-radius:4px;color:var(--accent);font-family:var(--mono);">/migration-intake</code> to bring it into this ecosystem.
+    </p>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    Built with the <a href="https://github.com">Golden Repo Standard</a> &middot; Decision tracking by <a href="https://deciduous.dev">Deciduous</a>
+  </div>
+</footer>
+
+</body>
+</html>

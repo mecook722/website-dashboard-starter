@@ -1,0 +1,18 @@
+[
+  {
+    "hash": "2d21df805b32827de4518aa27e40d1ee73529905",
+    "short_hash": "2d21df8",
+    "author": "Dan Leitao",
+    "date": "2026-05-01T15:05:32+02:00",
+    "message": "docs(readme): add Mermaid architecture diagram at top\n\nShows the quick-start workflow, apps, core packages, and optional\nEffect service layers (each with vendor + fallback) in one diagram.\n\nCo-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>",
+    "files_changed": 1
+  },
+  {
+    "hash": "456728cdaa21dc684e3cba402de3393e0b20f86f",
+    "short_hash": "456728c",
+    "author": "Dan Leitao",
+    "date": "2026-05-01T11:31:46+02:00",
+    "message": "feat(copy,init): add packages/copy, bun run init wizard, tunnel support, and /init skill\n\n- packages/copy: typed UI string constants (auth, nav, forms, validation) consumed by login/register pages\n- scripts/init.ts: interactive first-run wizard (@clack/prompts) that renames \"starter\" to the project name across all config, packages, and source files; selects optional systems and secret manager; records choices in .initialized\n- scripts/kickoff.sh: --tunnel flag to start a Cloudflare Tunnel and print the shareable URL\n- .claude/commands/init.md + .claude/skills/init.md: /init skill that runs or inspects the wizard\n- biome.json: ignore auto-generated manifest.data.ts and .claude/settings*.json\n\nCo-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>",
+    "files_changed": 22
+  }
+]
