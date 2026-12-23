@@ -1,7 +1,6 @@
 # Website & Dashboard Starter
 
-Our starting point for every website, dashboard or app. It's built on [dpcleitao/ai_starter_repo](https://github.com/dpcleitao/ai_starter_repo) (MIT), with our own kickoff, pre-launch and launch process added.
-
+Our starting point for every website, dashboard or app.
 ## Start a new project
 
 Projects start on your own computer, so you see every change in your browser straight away. GitHub and the hosting accounts come later, when it's ready to publish.
